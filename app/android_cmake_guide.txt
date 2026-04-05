@@ -1,0 +1,51 @@
+// app/android/app/build.gradle 里加入这段（externalNativeBuild 块）
+// 这是说明文件，实际修改见下面
+
+/*
+在 android/app/build.gradle 的 android {} 块内加入：
+
+    externalNativeBuild {
+        cmake {
+            path "../../native/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+
+    defaultConfig 里加入：
+        externalNativeBuild {
+            cmake {
+                abiFilters "arm64-v8a", "x86_64"
+                arguments "-DANDROID=ON",
+                          "-DANDROID_STL=c++_shared"
+            }
+        }
+
+完整示例：
+
+android {
+    compileSdkVersion 34
+    ndkVersion "26.1.10909125"
+
+    defaultConfig {
+        applicationId "com.yincao.app"
+        minSdkVersion 26
+        targetSdkVersion 34
+        versionCode 1
+        versionName "1.0"
+
+        externalNativeBuild {
+            cmake {
+                abiFilters "arm64-v8a", "x86_64"
+                arguments "-DANDROID=ON", "-DANDROID_STL=c++_shared"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path "../../native/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+}
+*/
